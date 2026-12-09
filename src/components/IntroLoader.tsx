@@ -4,17 +4,18 @@ const INTRO_KEY = "kalpdrishya:intro-seen:v1";
 
 type IntroLoaderProps = {
   reduced: boolean;
+  stills: string[];
   onComplete: () => void;
 };
 
-export default function IntroLoader({ reduced, onComplete }: IntroLoaderProps) {
-  const seen = localStorage.getItem(INTRO_KEY) === "true";
+export default function IntroLoader({ reduced, stills, onComplete }: IntroLoaderProps) {
+  const [seen] = useState(() => localStorage.getItem(INTRO_KEY) === "true");
   const words = seen ? ["कALPDRISHYA"] : ["WRITE", "SHOOT", "EDIT"];
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
     document.body.classList.add("is-locked");
-    const duration = reduced || seen ? 600 : 1250;
+    const duration = reduced || seen ? 650 : 1250;
     const timer = window.setTimeout(() => {
       if (index < words.length - 1) {
         setIndex((current) => current + 1);
@@ -39,10 +40,18 @@ export default function IntroLoader({ reduced, onComplete }: IntroLoaderProps) {
 
   return (
     <div className="intro" role="dialog" aria-label="Kalpdrishya introduction">
+      {!seen && (
+        <span
+          key={`still-${index}`}
+          className="intro__still"
+          style={{ backgroundImage: `url(${stills[index % stills.length]})` }}
+          aria-hidden="true"
+        />
+      )}
       <div className="intro__counter mono">
-        <span>LOAD</span>
+        <span className="rec">● REC</span>
         <span>
-          0{index + 1} / 0{words.length}
+          REEL 0{index + 1} / 0{words.length}
         </span>
       </div>
       <div className="intro__frame">
