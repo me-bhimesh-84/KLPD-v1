@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Create clear, actionable plans by organizing goals, tasks, and priorities in one place.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
